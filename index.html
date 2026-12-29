@@ -160,13 +160,20 @@ footer a{padding-block:10px}
 @media(max-width:760px){
  nav{gap:12px}.brand span{max-width:7em}
  .hero{max-height:820px}.copy{grid-template-columns:1fr}
- .slide{height:auto;min-height:720px}
+ /* the whole carousel, arrows included, fits between the menu bar and the bottom of the screen */
+ .slide{height:calc(100svh - 76px);min-height:470px;max-height:760px}
+ .slide h3{font-size:clamp(44px,13vw,60px)}
+ .slide p{margin-top:10px;font-size:16px;line-height:1.45}
+ .facts{margin-top:10px;gap:2px 18px;font-size:16px;line-height:1.4}
+ .slide .acts{margin-top:14px;gap:8px}.slide .btn{padding-inline:18px}
+ .bar{bottom:12px;gap:16px}.arrows button{width:48px;height:48px}
  .slide .pic::after{background:linear-gradient(rgb(10 8 10/.1),rgb(10 8 10/.25) 30%,rgb(10 8 10/.92) 68%)}
- .slide .txt{bottom:104px}
+ .slide .txt{bottom:76px}
  .slide.has-poster .pic::after{background:rgb(10 8 10/.72)}
- .has-poster .poster{position:relative;inset:auto;max-width:none;height:350px;margin:84px var(--pad) 0}
- .has-poster .txt{position:relative;inset:auto;margin:22px var(--pad) 104px;max-width:none}
- .has-poster h3{font-size:52px}
+ .has-poster{display:flex;flex-direction:column}
+ .has-poster .poster{position:relative;inset:auto;max-width:none;flex:1 1 0;min-height:0;margin:14px var(--pad) 0}
+ .has-poster .poster img{height:100%;border-width:4px}
+ .has-poster .txt{position:relative;inset:auto;flex:none;margin:14px var(--pad) 76px;max-width:none}
  #tabs button{font-size:0;padding:0;min-height:44px}
  #days,.events-grid,.videos-grid,#join{grid-template-columns:1fr}
  .day{min-height:420px}
@@ -558,8 +565,10 @@ function carousel(){
   const mark = () => { tabs.forEach((t, i) => t.setAttribute('aria-current', i === cur)); $('prev').disabled = !cur; $('next').disabled = cur === slides.length - 1; };
   const go = (i, how) => { cur = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({left: cur * track.clientWidth, behavior: how || (calm ? 'auto' : 'smooth')}); mark(); };
   track.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { cur = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 90); });
-  tabs.forEach((t, i) => t.onclick = () => go(i));
-  $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+  // On phones, line the carousel up with the screen when a control is used
+  const press = i => { go(i); if (innerWidth <= 760) scrollTo({top: $('offers').offsetTop - 76, behavior: calm ? 'auto' : 'smooth'}); };
+  tabs.forEach((t, i) => t.onclick = () => press(i));
+  $('prev').onclick = () => press(cur - 1); $('next').onclick = () => press(cur + 1);
   $('offers').addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d) { e.preventDefault(); go(cur + d); } });
   addEventListener('resize', () => go(cur, 'auto'));
   mark();
