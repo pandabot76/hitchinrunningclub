@@ -37,6 +37,8 @@
     {
       "title": "Couch to 5K",
       "image": "images/hero-sunset-field.jpg",
+      "poster": "images/couch-to-5k.jpg",
+      "posterAlt": "Couch to 5K poster: a 6 week running programme for all abilities",
       "focus": "60% 70%",
       "description": "A friendly six-week programme led by a club coach, finishing with a 5K run in week six. Includes remote support between sessions.",
       "facts": [

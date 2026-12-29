@@ -81,6 +81,11 @@ h1{font-size:clamp(66px,12.5vw,186px);line-height:.84;grid-column:1/-1}
 .slide p{margin-top:14px;max-width:48ch}
 .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;font-weight:600}
 .slide .acts{margin-top:22px}
+.poster{position:absolute;right:calc(var(--pad) + 2vw);top:92px;bottom:104px;display:flex;align-items:center;justify-content:center;max-width:42%}
+.poster img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border:6px solid #fff;box-shadow:0 14px 50px rgb(0 0 0/.55)}
+.has-poster .pic::after{background:rgb(10 8 10/.62)}
+.has-poster .txt{max-width:min(560px,50%)}
+.has-poster h3{font-size:clamp(56px,8vw,116px)}
 .bar{position:absolute;inset:auto var(--pad) 22px;display:flex;gap:20px;align-items:center}
 #tabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 #tabs button{flex:1 0 auto;min-height:48px;text-align:left;font-weight:600;border-top:3px solid rgb(255 255 255/.35);padding:10px 14px 0 0}
@@ -121,11 +126,11 @@ h1{font-size:clamp(66px,12.5vw,186px);line-height:.84;grid-column:1/-1}
 #burnthare-events .bh-btn{border-radius:99px!important}
 
 /* VIDEOS */
-.videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;align-items:start}
+.videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
 .video-card{border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#fff}
-.video-card .frame{background:var(--ink);border-bottom:3px solid var(--ink)}
-.video-card iframe{display:block;width:100%;max-width:560px;margin:auto;border:0}
-.video-card .soon{aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-weight:600}
+.video-card .frame{box-sizing:content-box;aspect-ratio:1;display:flex;align-items:center;background:#000;border-bottom:3px solid var(--ink)}
+.video-card iframe{display:block;width:100%;border:0}
+.video-card .soon{width:100%;text-align:center;color:#fff;font-weight:600}
 .video-card .cap{padding:22px 24px 26px}
 .video-card h3{font-size:34px}
 .video-card p{color:var(--slate);margin-top:8px}
@@ -158,6 +163,10 @@ footer a{padding-block:10px}
  .slide{height:auto;min-height:720px}
  .slide .pic::after{background:linear-gradient(rgb(10 8 10/.1),rgb(10 8 10/.25) 30%,rgb(10 8 10/.92) 68%)}
  .slide .txt{bottom:104px}
+ .slide.has-poster .pic::after{background:rgb(10 8 10/.72)}
+ .has-poster .poster{position:relative;inset:auto;max-width:none;height:350px;margin:84px var(--pad) 0}
+ .has-poster .txt{position:relative;inset:auto;margin:22px var(--pad) 104px;max-width:none}
+ .has-poster h3{font-size:52px}
  #tabs button{font-size:0;padding:0;min-height:44px}
  #days,.events-grid,.videos-grid,#join{grid-template-columns:1fr}
  .day{min-height:420px}
@@ -347,6 +356,8 @@ const FALLBACK_CONFIG = {
     {
       "title": "Couch to 5K",
       "image": "images/hero-sunset-field.jpg",
+      "poster": "images/couch-to-5k.jpg",
+      "posterAlt": "Couch to 5K poster: a 6 week running programme for all abilities",
       "focus": "60% 70%",
       "description": "A friendly six-week programme led by a club coach, finishing with a 5K run in week six. Includes remote support between sessions.",
       "facts": [
@@ -560,7 +571,7 @@ function carousel(){
 
 function render(cfg){
   const pic = x => `<div class="pic"><img loading="lazy" src="${x.image}" alt="" style="object-position:${x.focus || '50% 50%'}"></div>`;
-  $('track').innerHTML = cfg.offers.map(o => `<article class="slide">${pic(o)}<div class="txt"><h3>${o.title}</h3><p>${o.description}</p>
+  $('track').innerHTML = cfg.offers.map(o => `<article class="slide${o.poster ? ' has-poster' : ''}">${pic(o)}${o.poster ? `<a class="poster" href="${o.poster}" target="_blank" rel="noopener" aria-label="Open the ${o.title} poster full size"><img loading="lazy" src="${o.poster}" alt="${o.posterAlt || o.title + ' poster'}"></a>` : ''}<div class="txt"><h3>${o.title}</h3><p>${o.description}</p>
     <ul class="facts">${(o.facts || []).map(f => `<li>${f}</li>`).join('')}</ul>
     <div class="acts"><a class="btn" href="${o.linkUrl}"${ext(o.linkUrl)}>${o.linkLabel}</a>${o.videoUrl ? `<a class="btn alt" href="${o.videoUrl}"${ext(o.videoUrl)}>${o.videoLabel || 'Watch the video'}</a>` : ''}</div>
     ${o.email ? `<p>Questions? Email <a href="mailto:${o.email}">${o.email}</a></p>` : ''}</div></article>`).join('');
