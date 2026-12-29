@@ -5,77 +5,110 @@
     "tagline": "A friendly, all-pace running club based in Hitchin. Three sessions a week, every distance from first 5K to marathon PB, and a club that turns up for each other — rain, shine, or thick winter fog.",
     "established": "Proudly Hitchin-grown"
   },
-  "stats": [
+  "heroFilms": {
+    "_howTo": "To add or swap a video: put a short MP4 (ideally under 8 MB, no sound needed) in the videos folder, then set 'file' to its name. 'poster' is the still picture shown while it loads, or on its own if 'file' is left empty. Add as many films as you like; they play one after another.",
+    "films": [
+      {
+        "title": "Race day",
+        "file": "videos/race-day.mp4",
+        "poster": "videos/race-day.jpg"
+      },
+      {
+        "title": "Club socials",
+        "file": "videos/club-socials.mp4",
+        "poster": "videos/club-socials.jpg"
+      }
+    ]
+  },
+  "offers": [
     {
-      "number": "50+",
-      "label": "Active members"
+      "title": "The running club",
+      "image": "images/club-priory-church.jpg",
+      "focus": "50% 70%",
+      "description": "Some of us take it more seriously than others. Meet people, get fit and have some fun, with no trials and no minimum pace.",
+      "facts": [
+        "Three sessions a week"
+      ],
+      "linkLabel": "How to join",
+      "linkUrl": "#join",
+      "videoLabel": "Watch our timed relays",
+      "videoUrl": "#videos"
     },
     {
-      "number": "3",
-      "label": "Sessions every week"
+      "title": "Couch to 5K",
+      "image": "images/hero-sunset-field.jpg",
+      "focus": "60% 70%",
+      "description": "A friendly six-week programme led by a club coach, finishing with a 5K run in week six. Includes remote support between sessions.",
+      "facts": [
+        "Wednesday evenings",
+        "£25",
+        "Medal and fizz at the finish"
+      ],
+      "linkLabel": "See start dates on Facebook",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub",
+      "email": "jakeamostri@gmail.com"
     },
     {
-      "number": "10K",
-      "label": "Typical club run distance"
+      "title": "Chip Shop Challenge",
+      "image": "images/club-chip-shop.jpg",
+      "focus": "60% 40%",
+      "description": "Run to the chip shop, eat your chips. Silly, sociable and a club favourite.",
+      "facts": [
+        "Social run"
+      ],
+      "linkLabel": "Ask about the next one",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub"
     },
     {
-      "number": "Est 2008",
-      "label": "Proudly Hitchin-grown"
+      "title": "Monopoly Run",
+      "image": "images/club-monopoly-board.jpg",
+      "focus": "50% 60%",
+      "description": "Roll the dice and run the streets. Hitchin becomes a giant board, with checkpoints and challenges along the way.",
+      "facts": [
+        "Annual event"
+      ],
+      "linkLabel": "Find out more",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub",
+      "videoLabel": "Watch the video",
+      "videoUrl": "#videos"
+    },
+    {
+      "title": "Mid-Week League",
+      "image": "images/club-rainbow-race.jpg",
+      "focus": "50% 40%",
+      "description": "Our summer league against neighbouring Hertfordshire clubs, for everyone from front-runners to first-timers.",
+      "facts": [
+        "Summer",
+        "All paces"
+      ],
+      "linkLabel": "See the fixtures",
+      "linkUrl": "https://www.mwrrl.org.uk/"
     }
   ],
   "sessions": [
     {
       "day": "Monday",
-      "title": "Intervals",
-      "time": "7:00PM",
+      "title": "Intervals, 7:00pm",
       "description": "Speedwork at the track or around town.",
-      "meet": "New location weekly (check Facebook/Spond for confirmation)"
+      "meet": "Location changes weekly: check Facebook or Spond",
+      "image": "images/club-track-night.jpg",
+      "focus": "50% 45%"
     },
     {
       "day": "Wednesday",
-      "title": "Beginners & Club Run",
-      "time": "6:30PM (beginners) / 7:00PM (club)",
-      "description": "In summer this heads out into local countryside, in winter it stays around town. We aim to cover around 10km as a club run.  Let us know via Facebook or Spond before turning up",
-      "meet": "St Mary's car park, Hitchin"
+      "title": "Beginners 6:30pm, club run 7:00pm",
+      "description": "Around 10km: out in the countryside in summer, around town in winter. Let us know on Facebook or Spond before turning up.",
+      "meet": "Meet at St Mary's car park",
+      "image": "images/club-night-hilltop.jpg",
+      "focus": "50% 60%"
     },
     {
       "day": "Sunday",
-      "title": "Club Run",
-      "time": "9:00AM",
-      "description": "Typically cross country with a 10km distance as the target.",
-      "meet": "St Mary's car park, Hitchin"
-    }
-  ],
-  "membership": {
-    "price": "£35",
-    "period": "/ year",
-    "description": "Membership includes various running events, mid-week leagues, and a number of non-running socials each year such as a summer BBQ and Christmas do.",
-    "note": "Sign up via Facebook to say hello, then come along to your first session at St Mary's car park.",
-    "joinSteps": [
-      {
-        "title": "Sign up via Facebook",
-        "description": "Our Facebook page is the best place to say hello and ask any questions before your first run."
-      },
-      {
-        "title": "Come along to your first session",
-        "description": "Join us at St Mary's car park, Wednesday or Sunday. No minimum pace, no pressure."
-      },
-      {
-        "title": "Join the club on Spond",
-        "description": "Once you're part of the club, Spond is how we publish running events and gather feedback."
-      }
-    ]
-  },
-  "videos": [
-    {
-      "title": "The Hitchin Monopoly Run",
-      "description": "Roll the dice, run the streets — highlights from our board-game-inspired club night.",
-      "embedUrl": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4270366359872047%2F&show_text=false&width=476&t=0"
-    },
-    {
-      "title": "Timed Relays",
-      "description": "Fast legs, faster changeovers.",
-      "embedUrl": "https://www.facebook.com/plugins/video.php?height=420&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1279543257158048%2F&show_text=false&width=560&t=0"
+      "title": "Club run, 9:00am",
+      "description": "Usually cross country, aiming for about 10km.",
+      "meet": "Meet at St Mary's car park",
+      "image": "images/unnamed-4.jpg",
+      "focus": "40% 50%"
     }
   ],
   "eventBoxes": [
@@ -130,43 +163,40 @@
       "linkUrl": "https://www.spond.com/"
     }
   ],
+  "videos": [
+    {
+      "title": "The Hitchin Monopoly Run",
+      "description": "Roll the dice, run the streets — highlights from our board-game-inspired club night.",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4270366359872047%2F&show_text=false&width=476&t=0"
+    },
+    {
+      "title": "Timed Relays",
+      "description": "Fast legs, faster changeovers.",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?height=420&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1279543257158048%2F&show_text=false&width=560&t=0"
+    }
+  ],
+  "join": {
+    "description": "New runners are welcome at any session. Sign up via Facebook first, then come along to meet the group.",
+    "steps": [
+      {
+        "title": "Sign up via Facebook",
+        "description": "Our Facebook page is the best place to say hello and ask any questions before your first run."
+      },
+      {
+        "title": "Come along to your first session",
+        "description": "Join us at St Mary's car park, Wednesday or Sunday. No minimum pace, no pressure."
+      },
+      {
+        "title": "Join the club on Spond",
+        "description": "Once you're part of the club, Spond is how we publish running events and gather feedback."
+      }
+    ],
+    "image": "images/club-pub-social.jpg"
+  },
   "links": {
     "strava": "https://www.strava.com/clubs/Hitchinrunningclub",
     "facebook": "https://www.facebook.com/hitchinrunningclub",
     "burntHare": "http://www.burnthare.com",
     "spond": "https://www.spond.com/"
-  },
-  "events": {
-    "description": "We run a number of events under the banner of Hitchin Hares, including competing in the Herts Winter Cross Country League and the Summer Mid-Week League. We're also linked with Burnt Hare, who bring great running events to Hitchin and the surrounding Hertfordshire countryside.",
-    "learnMoreUrl": "https://www.hitchinrunningclub.co.uk/club-runs"
-  },
-  "couchTo5k": {
-    "eyebrow": "New to running?",
-    "title": "Couch to 5K",
-    "intro": "A friendly 6-week programme for all abilities, led by a club coach. Small steps, big goals — finishing with a 5K run in week 6.",
-    "highlights": [
-      {
-        "label": "6 weeks",
-        "text": "Wednesday evenings with a 5K at the end"
-      },
-      {
-        "label": "£25",
-        "text": "To register and take part"
-      },
-      {
-        "label": "Medal + fizz",
-        "text": "A medal and a glass of fizz at the finish"
-      },
-      {
-        "label": "Support",
-        "text": "Remote support and assignments between sessions"
-      }
-    ],
-    "note": "Start dates and timings are posted on our Facebook page.",
-    "buttonLabel": "View timings on Facebook",
-    "buttonUrl": "https://www.facebook.com/hitchinrunningclub",
-    "contact": "jakeamostri@gmail.com",
-    "image": "images/couch-to-5k.jpg",
-    "imageAlt": "Couch to 5K poster: a 6 week running programme for all abilities"
   }
 }

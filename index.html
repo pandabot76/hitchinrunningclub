@@ -25,497 +25,181 @@
 <meta name="robots" content="index, follow">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-  :root{
-    --red: #EF2D3E;
-    --red-dark: #B01A2A;
-    --ink: #1B1720;
-    --fog: #FDEAEA;
-    --paper: #FFF9F6;
-    --slate: #6B6165;
-    --gold: #EF2D3E;
-    --teal: #EF2D3E;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Nunito', sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.display{
-    font-family:'Baloo 2', sans-serif;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
-    line-height:0.98;
-    font-weight:800;
-  }
-  .eyebrow{
-    font-family:'Baloo 2', sans-serif;
-    font-weight:700;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    font-size:0.85rem;
-    color:var(--red);
-  }
-  a{color:inherit;}
-  img{display:block; max-width:100%;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
-  .squiggle-wrap{position:relative; display:inline-block;}
-  .squiggle{position:absolute; left:-2%; bottom:-0.14em; width:104%; height:0.28em; overflow:visible;}
-  .squiggle path{stroke:#fff; stroke-width:7; fill:none; stroke-linecap:round;}
+:root{--red:#e30613;--red-dark:#b3040e;--ink:#141214;--fog:#fdeaea;--slate:#5d575a;--head:'Barlow Condensed',Impact,sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:.92;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(44px,7vw,88px)}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.wrap{max-width:1320px;margin:auto;padding-inline:var(--pad)}
+section{padding-block:clamp(64px,9vw,120px)}
+.lead,.section-head p{color:var(--slate);max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;font-weight:600;text-decoration:none;background:var(--red);color:#fff;transition:background .2s}
+.btn:hover{background:var(--red-dark)}
+.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:#ece6e5}
 
-  /* NAV */
-  nav{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:14px 28px;
-    background:rgba(21,22,26,0.0);
-    transition:background 0.3s ease, padding 0.3s ease;
-  }
-  nav.scrolled{ background:rgba(21,22,26,0.92); backdrop-filter:blur(6px); padding:10px 28px;}
-  .nav-brand{display:flex; align-items:center; gap:10px;}
-  .nav-brand img{height:40px; width:40px;}
-  .nav-brand span{font-family:'Baloo 2'; font-weight:700; letter-spacing:0.04em; color:#fff; font-size:1.15rem;}
-  .nav-links{display:flex; gap:22px; list-style:none;}
-  .nav-links a{
-    color:#fff; text-decoration:none; font-size:0.85rem; font-family:'Nunito';
-    text-transform:uppercase; letter-spacing:0.1em; font-weight:700;
-    opacity:0.85; transition:opacity 0.2s;
-  }
-  .nav-links a:hover{opacity:1; color:var(--gold);}
-  .nav-cta{
-    background:var(--red); color:#fff; padding:9px 20px; border-radius:999px;
-    border:2px solid #fff;
-    font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:800; font-family:'Nunito';
-    text-decoration:none; transition:transform 0.15s ease;
-  }
-  .nav-cta:hover{transform:translateY(-2px) rotate(-1deg);}
-  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
-  .burger span{width:24px; height:2px; background:#fff;}
-  .mobile-menu{
-    display:none; position:fixed; inset:0; z-index:101; background:var(--ink);
-    flex-direction:column; align-items:center; justify-content:center; gap:28px;
-  }
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{color:#fff; text-decoration:none; font-family:'Baloo 2'; font-weight:800; font-size:1.6rem; text-transform:uppercase;}
-  .mobile-close{position:absolute; top:24px; right:28px; background:none; border:none; color:#fff; font-size:1.8rem; cursor:pointer;}
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:14px var(--pad);color:#fff;transition:background .3s}
+nav.scrolled{background:rgb(20 18 20/.94)}
+nav a{text-decoration:none;font-weight:600}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 21px/1.05 var(--head)}
+.brand img{width:50px;height:50px;flex:none}
+.links{display:flex;gap:26px}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{white-space:nowrap;flex:none}
+#burger{display:none;width:44px;height:44px;flex:none;font-size:26px;line-height:1}
 
-  /* HERO */
-  .hero{
-    position:relative; height:100vh; min-height:640px;
-    display:flex; align-items:flex-end;
-    background:var(--ink);
-    overflow:hidden;
-  }
-  .hero img.bg{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    filter:grayscale(15%) brightness(0.62);
-  }
-  .hero::after{
-    content:""; position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(21,22,26,0.15) 0%, rgba(21,22,26,0.1) 40%, rgba(21,22,26,0.92) 100%);
-  }
-  .hero-content{position:relative; z-index:2; padding:0 24px 90px; width:100%;}
-  .hero-content .eyebrow{color:#fff; margin-bottom:14px; display:block;}
-  .hero h1{
-    color:#fff; font-size:clamp(3.2rem, 9vw, 7.2rem); max-width:920px;
-  }
-  .hero h1 em{font-style:normal; color:var(--red);}
-  .hero p.lede{
-    color:#E8E6E0; max-width:560px; margin-top:22px; font-size:1.08rem; font-weight:400;
-  }
-  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:15px 30px; text-decoration:none; font-weight:800;
-    text-transform:uppercase; font-size:0.85rem; letter-spacing:0.06em;
-    border-radius:999px; transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
-    cursor:pointer; font-family:'Nunito';
-  }
-  .btn-primary{background:var(--red); color:#fff; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink);}
-  .btn-primary:hover{background:var(--red-dark); transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink);}
-  .btn-outline{border:3px solid #fff; color:#fff; background:transparent;}
-  .btn-outline:hover{background:#fff; color:var(--ink); transform:translateY(-2px);}
-  .btn-facebook{background:#1877F2; color:#fff; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink);}
-  .btn-facebook:hover{background:#1462c4; transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink);}
+/* HERO */
+.hero{position:relative;height:calc(100svh - 60px);min-height:600px;max-height:1000px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink)}
+#films{position:absolute;inset:0;overflow:hidden}
+#films::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(10 8 10/.6),transparent 26%,transparent 38%,rgb(10 8 10/.86))}
+.film{position:absolute;inset:0;opacity:0;transition:opacity .8s;background-size:cover;background-position:center}
+.film.on{opacity:1}
+#filmTabs{position:absolute;right:var(--pad);top:96px;display:flex;gap:6px;z-index:2}
+#filmTabs button{min-height:44px;padding:0 14px;font-weight:600;font-size:15px;background:rgb(20 18 20/.55)}
+#filmTabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.copy{position:relative;z-index:2;padding:0 var(--pad) 34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+h1{font-size:clamp(66px,12.5vw,186px);line-height:.84;grid-column:1/-1}
+.sub{font-size:clamp(17px,1.5vw,20px);max-width:46ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
 
-  .scroll-cue{
-    position:absolute; right:32px; bottom:32px; z-index:2;
-    writing-mode:vertical-rl; color:#cfcdc6; font-size:0.72rem;
-    letter-spacing:0.2em; text-transform:uppercase; display:flex; align-items:center; gap:10px;
-  }
-  .scroll-cue::after{content:""; width:1px; height:54px; background:#cfcdc6;}
+/* OFFERS CAROUSEL */
+#offers{position:relative;padding:0;background:var(--ink);color:#fff}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#track::-webkit-scrollbar{display:none}
+.slide{flex:none;scroll-snap-align:center;position:relative;overflow:hidden;width:100%;height:min(88svh,860px);min-height:620px}
+.slide .pic{position:absolute;inset:0}
+.slide .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(10 8 10/.84),rgb(10 8 10/.35) 55%,transparent 80%),linear-gradient(transparent 60%,rgb(10 8 10/.75))}
+.slide .txt{position:absolute;left:var(--pad);bottom:120px;max-width:min(640px,calc(100% - 2*var(--pad)))}
+.slide h3{font-size:clamp(56px,9vw,128px)}
+.slide p{margin-top:14px;max-width:48ch}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:16px;font-weight:600}
+.slide .acts{margin-top:22px}
+.bar{position:absolute;inset:auto var(--pad) 22px;display:flex;gap:20px;align-items:center}
+#tabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:1 0 auto;min-height:48px;text-align:left;font-weight:600;border-top:3px solid rgb(255 255 255/.35);padding:10px 14px 0 0}
+#tabs button[aria-current=true]{border-color:var(--red)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border-radius:50%;background:var(--red);font-size:22px;line-height:1}
+.arrows button:hover{background:var(--red-dark)}.arrows button:disabled{background:#5d575a;cursor:default}
 
-  /* FUN MARQUEE RIBBON */
-  .marquee-wrap{
-    background:#fff; overflow:hidden; padding:13px 0;
-    transform:rotate(-1.4deg); margin:-20px 0 0; position:relative; z-index:3;
-    border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);
-    box-shadow:0 6px 0 var(--ink);
-  }
-  .marquee-track{display:flex; width:max-content; animation:marquee 26s linear infinite;}
-  .marquee-track span{
-    font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.02em;
-    color:var(--red); padding:0 20px; display:inline-flex; align-items:center; gap:10px; white-space:nowrap;
-  }
-  .marquee-track img.dingbat{height:26px; width:26px; animation:spin 6s linear infinite;}
-  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
-  @keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-  @media (prefers-reduced-motion: reduce){ .marquee-track, .marquee-track img.dingbat{animation:none;} }
+/* SESSIONS */
+#sessions{padding-bottom:0}
+#days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:44px}
+.day{position:relative;overflow:hidden;min-height:560px;color:#fff;display:flex;align-items:end}
+.day .pic{position:absolute;inset:0}
+.day .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,rgb(10 8 10/.9) 66%)}
+.day .txt{position:relative;padding:28px}
+.day h3{font-size:62px}
+.day .time{font:800 34px/1.1 var(--head);margin-top:8px}
+.day p{margin-top:10px}.day .meet{font-weight:600}
 
-  /* STRIP STATS */
-  .stats{
-    background:var(--ink); color:#fff; padding:40px 0;
-    background-image:radial-gradient(rgba(255,255,255,0.09) 1.6px, transparent 1.6px);
-    background-size:16px 16px;
-  }
-  .stats .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px;}
-  .stat{
-    flex:1; min-width:150px; text-align:left; padding:16px 18px;
-    border:2px solid var(--gold); border-radius:16px; background:rgba(255,255,255,0.04);
-  }
-  .stat .num{font-family:'Baloo 2'; font-weight:800; font-size:2.3rem; line-height:1; color:var(--gold);}
-  .stat .label{font-size:0.78rem; font-family:'Nunito'; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#e6e3dc; margin-top:6px;}
+/* WAYS TO RUN: original sticker cards */
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.event-card{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;gap:12px;transform:rotate(var(--tilt,0deg));box-shadow:6px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.event-card:nth-child(3n+2){--tilt:-1.6deg}.event-card:nth-child(3n+3){--tilt:1.3deg}
+.event-card:hover{transform:translateY(-6px);box-shadow:10px 10px 0 var(--ink)}
+.sticker{position:absolute;top:-16px;right:-10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;transform:rotate(7deg);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.event-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid var(--ink)}
+.event-card h3{font-size:34px;margin-top:4px}
+.event-card p{color:var(--slate);flex-grow:1}
+.event-link{font-weight:700;color:var(--red-dark);text-underline-offset:5px;padding-block:8px}
 
-  /* SECTION GENERIC */
-  section{padding:110px 0;}
-  .section-head{max-width:640px; margin-bottom:56px;}
-  .section-head .eyebrow{margin-bottom:12px; display:block;}
-  .section-head h2{font-size:clamp(2.1rem, 4.2vw, 3.4rem);}
-  .section-head p{color:var(--slate); margin-top:16px; font-size:1.05rem;}
+/* BURNT HARE: original live section */
+#burnthare{background:var(--fog)}
+#burnthare .eyebrow{display:block;font-weight:700;color:var(--red-dark);margin-bottom:12px}
+#burnthare .section-head{margin-bottom:48px}
+#burnthare .btn{border:3px solid var(--ink);border-radius:99px;box-shadow:5px 5px 0 var(--ink);font-weight:700}
+#burnthare-events .bh-grid{gap:26px!important}
+#burnthare-events .bh-card{border:3px solid var(--ink)!important;border-radius:22px!important;box-shadow:6px 6px 0 var(--ink)!important}
+#burnthare-events .bh-btn{border-radius:99px!important}
 
-  /* ABOUT */
-  .about{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;}
-  .about-copy p{color:#3c3d40; margin-bottom:18px; font-size:1.02rem;}
-  .about-img{position:relative;}
-  .about-img img{
-    border-radius:14px; width:100%; height:480px; object-fit:cover;
-    border:6px solid #fff; outline:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink);
-    transform:rotate(-1.6deg);
-  }
-  .about-img .tag{
-    position:absolute; bottom:-22px; left:-22px; background:var(--red); color:#fff;
-    padding:16px 20px; max-width:230px; font-family:'Baloo 2'; font-weight:700; font-size:1rem;
-    letter-spacing:0.01em; border:3px solid var(--ink); border-radius:16px;
-    box-shadow:5px 5px 0 var(--ink); transform:rotate(3deg);
-  }
+/* VIDEOS */
+.videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px;align-items:start}
+.video-card{border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#fff}
+.video-card .frame{background:var(--ink);border-bottom:3px solid var(--ink)}
+.video-card iframe{display:block;width:100%;max-width:560px;margin:auto;border:0}
+.video-card .soon{aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-weight:600}
+.video-card .cap{padding:22px 24px 26px}
+.video-card h3{font-size:34px}
+.video-card p{color:var(--slate);margin-top:8px}
 
-  /* SESSIONS TIMETABLE */
-  .sessions{background:var(--ink); color:#fff;}
-  .sessions .section-head p{color:#b9bbc0;}
-  .timetable{display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.12);}
-  .session-card{background:var(--ink); padding:34px 28px; position:relative;}
-  .session-card .day{font-family:'Baloo 2'; font-weight:700; color:#fff; font-size:0.9rem; letter-spacing:0.14em; text-transform:uppercase; opacity:0.7;}
-  .session-card h3{font-size:1.5rem; margin-top:10px; color:#fff;}
-  .session-card .time{font-family:'Baloo 2'; font-weight:800; font-size:1.7rem; color:var(--red); margin-top:14px;}
-  .session-card .desc{color:#b9bbc0; margin-top:12px; font-size:0.94rem;}
-  .session-card .meet{margin-top:18px; font-size:0.82rem; color:#85878d; text-transform:uppercase; letter-spacing:0.06em;}
-  .new-flag{
-    display:inline-block; background:var(--red); color:#fff; font-family:'Baloo 2'; font-weight:700;
-    font-size:0.72rem; letter-spacing:0.04em; padding:3px 11px; border-radius:20px; margin-left:10px; vertical-align:middle;
-    border:2px solid var(--ink);
-  }
+/* JOIN + FOOTER */
+#join{background:var(--red);color:#fff;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.join-txt{padding:clamp(56px,8vw,110px) var(--pad);max-width:720px;justify-self:end}
+.join-txt>p{margin-top:18px;max-width:48ch}
+#steps{list-style:none;padding:0;margin-block:32px;display:grid;gap:20px;counter-reset:s}
+#steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:0 16px}
+#steps li::before{content:counter(s);grid-row:span 2;font:800 52px/.9 var(--head)}
+#steps strong{font-size:19px}
+#joinPic{min-height:380px}
+footer{background:var(--ink);color:#fff;padding-block:52px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
+footer img{width:76px;height:76px}
+footer p{margin-right:auto}footer strong{font:800 26px/1.2 var(--head);display:block}
+footer a{padding-block:10px}
 
-  /* CLUB EVENTS GRID */
-  .race{background:var(--fog);}
-  .events-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;}
-  .event-card{
-    background:#fff; border:3px solid var(--ink); border-radius:22px;
-    padding:32px 28px; display:flex; flex-direction:column; gap:14px;
-    transition:transform 0.2s ease, box-shadow 0.2s ease; position:relative;
-    transform:rotate(var(--tilt, 0deg));
-    box-shadow:6px 6px 0 var(--ink);
-  }
-  .events-grid .event-card:nth-child(3n+2){--tilt: -1.6deg;}
-  .events-grid .event-card:nth-child(3n+3){--tilt: 1.3deg;}
-  .event-card:hover{transform:translateY(-6px) rotate(0deg); box-shadow:10px 10px 0 var(--ink);}
-  .event-card .sticker{
-    position:absolute; top:-14px; right:-12px; background:var(--red); color:#fff;
-    font-family:'Baloo 2'; font-weight:700; font-size:0.8rem; letter-spacing:0.02em; text-transform:uppercase;
-    padding:7px 14px; border-radius:999px; transform:rotate(7deg);
-    border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
-  }
-  .event-icon{
-    width:56px; height:56px; border-radius:50%; flex-shrink:0;
-    display:flex; align-items:center; justify-content:center; font-size:1.5rem;
-    border:3px solid var(--ink);
-  }
-  .event-icon svg{width:26px; height:26px; fill:#fff;}
-  .event-card h3{font-family:'Baloo 2'; font-weight:700; font-size:1.3rem; text-transform:none; margin-top:2px;}
-  .event-card p{color:var(--slate); font-size:0.92rem; flex-grow:1;}
-  .event-card a.event-link{
-    margin-top:4px; font-weight:800; font-size:0.85rem; text-transform:uppercase;
-    letter-spacing:0.04em; color:var(--red); text-decoration:none; display:inline-flex; align-items:center; gap:6px;
-  }
-  .event-card a.event-link:hover{color:var(--red-dark);}
-
-  /* CLUB VIDEOS */
-  .videos{background:#fff;}
-  .videos-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:36px;}
-  .video-card{
-    background:var(--fog); border:3px solid var(--ink); border-radius:22px;
-    padding:22px; text-align:center; transform:rotate(-1.2deg);
-    box-shadow:6px 6px 0 var(--ink); transition:transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .video-card:nth-child(2n){transform:rotate(1.2deg);}
-  .video-card:hover{transform:translateY(-6px) rotate(0deg); box-shadow:10px 10px 0 var(--ink);}
-  .video-card iframe{width:476px; max-width:100%; border-radius:14px; display:block; margin:0 auto; background:#000; border:3px solid var(--ink);}
-  .video-card h3{font-family:'Baloo 2'; font-weight:700; font-size:1.25rem; text-transform:none; margin-top:16px;}
-  .video-card p{color:var(--slate); font-size:0.9rem; margin-top:6px;}
-  .video-placeholder{
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    height:280px; border:3px dashed var(--ink); border-radius:14px; color:var(--slate);
-    font-size:0.9rem; gap:10px; background:#fff;
-  }
-  .video-placeholder .icon{font-size:2rem;}
-
-  /* BURNT HARE (live widget from burnthare.com, restyled to match) */
-  #burnthare{background:var(--fog);}
-  #burnthare-events .bh-grid{gap:26px !important;}
-  #burnthare-events .bh-card{border:3px solid var(--ink) !important; border-radius:22px !important; box-shadow:6px 6px 0 var(--ink) !important;}
-  #burnthare-events .bh-name, #burnthare-events .bh-title{font-family:'Baloo 2', sans-serif !important;}
-  #burnthare-events .bh-btn{border-radius:999px !important;}
-
-  /* JOIN */
-  .join{background:var(--red); color:#fff; position:relative; overflow:hidden;}
-  .join::before{
-    content:""; position:absolute; right:-60px; bottom:-80px; width:520px; height:520px;
-    background:url('images/1782804209459_image.png') center/contain no-repeat;
-    opacity:0.08; transform:rotate(-8deg); pointer-events:none;
-  }
-  .join .wrap{position:relative; z-index:1;}
-  .join-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
-  .join h2{font-size:clamp(2.1rem, 4.2vw, 3.2rem); color:#fff;}
-  .join .eyebrow{color:#fff;}
-  .join p{margin-top:16px; max-width:480px; color:#FFE3E6;}
-  .steps{list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:18px;}
-  .steps li{display:flex; gap:16px; align-items:flex-start;}
-  .steps .n{
-    font-family:'Baloo 2'; font-weight:800; font-size:1.1rem; background:#fff; color:var(--red);
-    width:38px; height:38px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
-    border-radius:50%; border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
-  }
-  .steps .t{font-weight:700; font-family:'Nunito';}
-  .steps .d{color:#FFE3E6; font-size:0.92rem; margin-top:2px;}
-  .join-card{
-    background:#fff; color:var(--ink); border-radius:22px; padding:38px; align-self:start;
-    border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); transform:rotate(1.2deg);
-  }
-  .join-card h3{font-family:'Baloo 2'; font-weight:700; font-size:1.6rem; text-transform:none;}
-  .join-card p{color:var(--slate); margin-top:10px; font-size:0.94rem;}
-  .join-card .btn{width:100%; justify-content:center; margin-top:14px;}
-  .join-card .price{font-family:'Baloo 2'; font-weight:800; font-size:2.6rem; margin-top:20px; color:var(--red);}
-  .join-card .price span{font-family:'Nunito'; font-size:0.95rem; color:var(--slate); font-weight:600; text-transform:none;}
-
-  /* COMMUNITY GALLERY */
-  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:10px;}
-  .gallery a{
-    background:#fff; padding:8px 8px 20px; border:3px solid var(--ink); border-radius:10px;
-    box-shadow:5px 5px 0 var(--ink); display:block; overflow:visible;
-    transform:rotate(var(--gtilt, 0deg)); transition:transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .gallery a:nth-child(4n+1){--gtilt: -1.6deg;}
-  .gallery a:nth-child(4n+2){--gtilt: 1deg;}
-  .gallery a:nth-child(4n+3){--gtilt: -0.8deg;}
-  .gallery a:nth-child(4n+4){--gtilt: 1.4deg;}
-  .gallery a:hover{transform:rotate(0deg) translateY(-4px); box-shadow:8px 8px 0 var(--ink);}
-  .gallery img{width:100%; height:210px; object-fit:cover; border-radius:4px;}
-
-  /* FOOTER */
-  footer{background:var(--ink); color:#cfd0d4; padding:70px 0 30px;}
-  .foot-top{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.1);}
-  .foot-brand{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
-  .foot-brand img{height:46px;}
-  .foot-brand span{font-family:'Baloo 2'; font-weight:700; letter-spacing:0.02em; font-size:1.25rem; color:#fff;}
-  .foot-col h4{font-size:0.8rem; text-transform:uppercase; letter-spacing:0.12em; color:#fff; margin-bottom:16px; font-family:'Baloo 2'; font-weight:700;}
-  .foot-col ul{list-style:none; display:flex; flex-direction:column; gap:10px;}
-  .foot-col a{text-decoration:none; color:#aeb0b5; font-size:0.92rem;}
-  .foot-col a:hover{color:#fff;}
-  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; flex-wrap:wrap; gap:14px;}
-  .foot-bottom p{font-size:0.8rem; color:#7b7d82;}
-
-  .config-error{
-    position:fixed; bottom:18px; left:18px; right:18px; z-index:200;
-    background:#fff3cd; border:1px solid #e0c068; color:#5b4a16;
-    padding:14px 18px; border-radius:6px; font-size:0.86rem; max-width:560px; margin:0 auto;
-    display:none;
-  }
-
-  @media (max-width: 900px) and (min-width: 641px){
-    .events-grid{grid-template-columns:repeat(2, 1fr);}
-  }
-  .nav-cta{white-space:nowrap;}
-  @media (max-width: 1240px){
-    .nav-links{display:none;}
-    .burger{display:flex;}
-    .nav-cta{margin-left:auto; margin-right:18px;}
-  }
-  @media (max-width: 520px){
-    nav, nav.scrolled{padding-left:16px; padding-right:16px;}
-    .nav-brand span{font-size:1rem; line-height:1.15;}
-    .nav-cta{padding:8px 14px;}
-  }
-  @media (max-width: 900px){
-    .videos-grid{grid-template-columns:1fr;}
-    .about{grid-template-columns:1fr;}
-    .about-img{order:-1;}
-    .timetable{grid-template-columns:1fr;}
-    .events-grid{grid-template-columns:1fr;}
-    .join-grid{grid-template-columns:1fr;}
-    .gallery{grid-template-columns:repeat(2,1fr);}
-    .foot-top{grid-template-columns:1fr 1fr;}
-    section{padding:70px 0;}
-  }
-
-  .c25k{background:var(--paper);}
-  .c25k-grid{display:grid; grid-template-columns:minmax(0,420px) 1fr; gap:56px; align-items:center;}
-  .c25k-img img{width:100%; height:auto; display:block; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); border-radius:6px;}
-  .c25k h2{font-size:clamp(2.1rem, 4.2vw, 3.4rem);}
-  .c25k .eyebrow{display:block; margin-bottom:12px;}
-  .c25k .intro{color:var(--slate); margin-top:16px; font-size:1.05rem; max-width:520px;}
-  .c25k-list{list-style:none; margin:26px 0; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-  .c25k-list li{background:#fff; border:2px solid var(--ink); border-radius:8px; padding:14px 16px;}
-  .c25k-list strong{display:block; font-family:'Baloo 2'; font-size:1.3rem; color:var(--red); line-height:1.1;}
-  .c25k-list span{font-size:0.9rem; color:var(--slate);}
-  .c25k .note{font-weight:700; margin-bottom:14px;}
-  .c25k .contact{margin-top:14px; font-size:0.9rem; color:var(--slate);}
-  .c25k .contact a{color:var(--red-dark); font-weight:700;}
-  @media(max-width:900px){ .c25k-grid{grid-template-columns:1fr; gap:36px;} .c25k-img{max-width:420px;} }
-  @media(max-width:520px){ .c25k-list{grid-template-columns:1fr;} }
+@media(max-width:1060px){
+ #burger{display:block}
+ .links{display:none;position:absolute;inset:100% 0 auto;background:var(--ink);flex-direction:column;gap:0;padding:8px var(--pad) 24px}
+ nav.open{background:var(--ink)}nav.open .links{display:flex}
+ .links a{padding:14px 0;font:800 30px/1 var(--head);text-transform:uppercase}
+ .events-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ nav{gap:12px}.brand span{max-width:7em}
+ .hero{max-height:820px}.copy{grid-template-columns:1fr}
+ .slide{height:auto;min-height:720px}
+ .slide .pic::after{background:linear-gradient(rgb(10 8 10/.1),rgb(10 8 10/.25) 30%,rgb(10 8 10/.92) 68%)}
+ .slide .txt{bottom:104px}
+ #tabs button{font-size:0;padding:0;min-height:44px}
+ #days,.events-grid,.videos-grid,#join{grid-template-columns:1fr}
+ .day{min-height:420px}
+ .join-txt{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<nav id="nav">
-  <div class="nav-brand">
-    <img src="images/1782804209459_image.png" alt="Hitchin Running Club logo">
-    <span>HITCHIN RUNNING CLUB</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#about">Club</a></li>
-    <li><a href="#sessions">Sessions</a></li>
-    <li><a href="#couch-to-5k">Couch to 5K</a></li>
-    <li><a href="#races">Events</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#burnthare">Burnt Hare</a></li>
-    <li><a href="#join">Join</a></li>
-    <li><a href="#community">Community</a></li>
-  </ul>
-  <a href="#join" class="nav-cta">Join Us</a>
-  <button class="burger" id="burgerBtn" aria-label="menu"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Main">
+  <a class="brand" href="#top"><img src="images/logo-round.png" alt="Hitchin Hares logo"><span>Hitchin Running Club</span></a>
+  <div class="links" id="links"><a href="#offers">What we do</a><a href="#sessions">Sessions</a><a href="#ways">Ways to run</a><a href="#burnthare">Races</a><a href="#videos">Videos</a></div>
+  <a class="btn alt" href="#join">Join us</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">☰</button>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" id="mobileCloseBtn" aria-label="close menu">&times;</button>
-  <a href="#about">Club</a>
-  <a href="#sessions">Sessions</a>
-  <a href="#couch-to-5k">Couch to 5K</a>
-  <a href="#races">Events</a>
-  <a href="#videos">Videos</a>
-  <a href="#burnthare">Burnt Hare</a>
-  <a href="#join">Join</a>
-  <a href="#community">Community</a>
-</div>
-
-<header class="hero">
-  <img class="bg" src="images/hero-sunset-field.jpg" alt="Hitchin Hares runner reaching up to the sunset in a golden field">
-  <div class="hero-content">
-    <span class="eyebrow">North Herts &middot; Friendly &amp; all-pace</span>
-    <h1>Run further<br>with the <span class="squiggle-wrap"><em>Hares</em><svg class="squiggle" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 12 C 30 2, 55 20, 85 10 S 140 2, 170 12 S 195 18, 198 10"/></svg></span></h1>
-    <p class="lede" id="heroTagline">Loading&hellip;</p>
-    <div class="hero-actions">
-      <a id="heroFacebookBtn" href="#" target="_blank" class="btn btn-facebook">Join us on Facebook</a>
-      <a href="#sessions" class="btn btn-outline">See session times</a>
-    </div>
+<header class="hero" id="top">
+  <div id="films"></div>
+  <div id="filmTabs"></div>
+  <div class="copy">
+    <h1>Run further with the Hares</h1>
+    <p class="sub">A friendly, all-pace running club in Hitchin. Every distance from first 5K to marathon PB.</p>
+    <div class="acts"><a class="btn" data-fb href="https://www.facebook.com/hitchinrunningclub" target="_blank" rel="noopener">Join us on Facebook</a><a class="btn alt" href="#sessions">See session times</a></div>
   </div>
-  <div class="scroll-cue">Scroll</div>
 </header>
 
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span><img class="dingbat" src="images/1782804209459_image.png" alt="">Run</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Chip Shop Challenge</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Monopoly Run</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Sunrise Miles</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Chase the PB</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Proper Socials</span>
-    <span><img class="dingbat" src="images/1782804209459_image.png" alt="">Run</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Chip Shop Challenge</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Monopoly Run</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Sunrise Miles</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Chase the PB</span><span><img class="dingbat" src="images/1782804209459_image.png" alt="">Proper Socials</span>
-  </div>
-</div>
-
-<div class="stats">
-  <div class="wrap" id="statsWrap"></div>
-</div>
-
-<section id="about">
-  <div class="wrap about">
-    <div class="about-copy">
-      <span class="eyebrow">Who we are</span>
-      <h2 style="margin-top:10px; font-size:clamp(2.1rem, 4.2vw, 3.4rem);">A club built around the run, not the result</h2>
-      <p>Hitchin Running Club (the Hitchin Hares) is a friendly bunch who like to meet up socially for some running &mdash; some of us take it more seriously than others. It's a great way to meet like-minded people, have some fun, and get fit in the process.</p>
-      <p>No trials, no minimum pace, no judgement. Sign up via Facebook to say hello before your first session.</p>
-      <p id="eventsDescription">Loading club events&hellip;</p>
-    </div>
-    <div class="about-img">
-      <img src="images/unnamed-2.jpg" alt="Club runners crossing a wheat field at sunset">
-      <div class="tag">EVERY RUN ENDS WITH GOOD COMPANY</div>
-    </div>
-  </div>
+<section id="offers" aria-roledescription="carousel" aria-label="What the club offers">
+  <div id="track" tabindex="0"></div>
+  <div class="bar"><div id="tabs"></div><div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
 </section>
 
-<section id="sessions" class="sessions">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Weekly sessions</span>
-      <h2>Three sessions. All welcome.</h2>
-      <p>Turn up to one, two, or all three &mdash; sessions are open to members and visitors alike, no booking needed.</p>
-    </div>
-    <div class="timetable" id="timetable"></div>
-  </div>
+<section id="sessions">
+  <div class="wrap"><h2>Three sessions a week</h2>
+  <p class="lead">Come to one, two or all three. New faces are always welcome; just say hello on Facebook first.</p></div>
+  <div id="days"></div>
 </section>
 
-<section id="couch-to-5k" class="c25k">
-  <div class="wrap">
-    <div class="c25k-grid">
-      <div class="c25k-img"><img id="c25kImg" src="images/couch-to-5k.jpg" alt="Couch to 5K poster: a 6 week running programme for all abilities"></div>
-      <div>
-        <span class="eyebrow" id="c25kEyebrow">New to running?</span>
-        <h2 id="c25kTitle">Couch to 5K</h2>
-        <p class="intro" id="c25kIntro">A friendly 6-week programme for all abilities, led by a club coach. Small steps, big goals &mdash; finishing with a 5K run in week 6.</p>
-        <ul class="c25k-list" id="c25kList">
-          <li><strong>6 weeks</strong><span>Wednesday evenings with a 5K at the end</span></li>
-          <li><strong>&pound;25</strong><span>To register and take part</span></li>
-          <li><strong>Medal + fizz</strong><span>A medal and a glass of fizz at the finish</span></li>
-          <li><strong>Support</strong><span>Remote support and assignments between sessions</span></li>
-        </ul>
-        <p class="note" id="c25kNote">Start dates and timings are posted on our Facebook page.</p>
-        <a id="c25kBtn" href="https://www.facebook.com/hitchinrunningclub" target="_blank" rel="noopener" class="btn btn-facebook">View timings on Facebook</a>
-        <p class="contact">Questions? Email <a id="c25kEmail" href="mailto:jakeamostri@gmail.com">jakeamostri@gmail.com</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="races" class="race">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Get involved</span>
-      <h2>Ways to run with us</h2>
-      <p>From weekly leagues to our sister events site, here's everywhere the Hares turn up throughout the year.</p>
-    </div>
-    <div class="events-grid" id="eventBoxesGrid"></div>
-  </div>
-</section>
-
-<section id="videos" class="videos">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Hares in action</span>
-      <h2>Watch us in action</h2>
-      <p>Highlights from our sillier club nights &mdash; because running should be fun, not just fast.</p>
-    </div>
-    <div class="videos-grid" id="videosGrid"></div>
-  </div>
-</section>
+<section id="ways"><div class="wrap">
+  <h2>Ways to run with us</h2>
+  <p class="lead">From weekly leagues to our sister events site, here's everywhere the Hares turn up throughout the year.</p>
+  <div class="events-grid" id="boxes"></div>
+</div></section>
 
 <section id="burnthare">
   <div class="wrap">
@@ -528,7 +212,7 @@
     <script>
       window.BURNTHARE_WIDGET = {
         maxEvents: 4,
-        accentColor: '#EF2D3E'
+        accentColor: '#E30613'
       };
     </script>
 
@@ -603,408 +287,308 @@
   </div>
 </section>
 
-<section id="join" class="join">
-  <div class="wrap">
-    <div class="join-grid">
-      <div>
-        <span class="eyebrow">Getting started</span>
-        <h2>Lace up and join us</h2>
-        <p>New runners are welcome at any session &mdash; sign up via Facebook first, then come along to a Wednesday or Sunday run to meet the group.</p>
-        <ul class="steps" id="joinSteps"></ul>
-      </div>
-      <div class="join-card">
-        <h3>Membership</h3>
-        <p id="membershipDescription">Loading&hellip;</p>
-        <div class="price" id="membershipPrice"></div>
-        <a id="joinFacebookBtn" href="#" target="_blank" class="btn btn-facebook">Message us on Facebook</a>
-        <a href="#sessions" class="btn btn-outline" style="color:var(--ink); border-color:var(--ink);">See session times</a>
-        <p style="margin-top:14px; font-size:0.82rem; color:var(--slate);" id="membershipNote"></p>
-      </div>
-    </div>
+<section id="videos"><div class="wrap">
+  <h2>Watch us in action</h2>
+  <p class="lead">Highlights from club nights, because running should be fun, not just fast.</p>
+  <div class="videos-grid" id="videoGrid"></div>
+</div></section>
+
+<section id="join">
+  <div class="join-txt">
+    <h2>Lace up and join us</h2>
+    <p id="joinText"></p>
+    <ol id="steps"></ol>
+    <a class="btn alt" data-fb href="https://www.facebook.com/hitchinrunningclub" target="_blank" rel="noopener">Message us on Facebook</a>
   </div>
+  <div id="joinPic"></div>
 </section>
 
-<section id="community">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">From the club</span>
-      <h2>Mud, medals and mince pies</h2>
-      <p>A look at life in the club &mdash; from foggy Sunday long runs to the Christmas social by the fountain.</p>
-    </div>
-    <div class="gallery">
-      <a href="#"><img src="images/unnamed-4.jpg" alt="Foggy morning run across the fields"></a>
-      <a href="#"><img src="images/unnamed-2.jpg" alt="Wheat field summer run"></a>
-      <a href="#"><img src="images/unnamed.jpg" alt="Christmas social by the fountain"></a>
-      <a href="#"><img src="images/unnamed-5.jpg" alt="Cross country race team"></a>
-      <a href="#"><img src="images/club-sunset-hand.jpg" alt="Runner catching the sunset on a summer evening run"></a>
-      <a href="#"><img src="images/club-bridge-underpass.jpg" alt="Club group posing under a canal bridge"></a>
-      <a href="#"><img src="images/club-maize-maze.jpg" alt="Club runner heading through a maize maze"></a>
-      <a href="#"><img src="images/club-river-swim.jpg" alt="Cooling off in the river after a summer club run"></a>
-      <a href="#"><img src="images/club-rainbow-race.jpg" alt="Team photo with a rainbow on race day"></a>
-      <a href="#"><img src="images/club-priory-church.jpg" alt="Club group in front of Hitchin's priory church"></a>
-      <a href="#"><img src="images/club-night-hilltop.jpg" alt="Night run overlooking Hitchin town centre"></a>
-      <a href="#"><img src="images/club-pub-social.jpg" alt="Post-run pub social with the club"></a>
-      <a href="#"><img src="images/club-monopoly-board.jpg" alt="Hitchin Hares Monopoly board and a well-earned pint"></a>
-      <a href="#"><img src="images/club-chip-shop.jpg" alt="Chip Shop Challenge spoils on a night run"></a>
-      <a href="#"><img src="images/club-track-night.jpg" alt="Track intervals session under floodlights"></a>
-      <a href="#"><img src="images/unnamed-1.jpg" alt="Hitchin Running Club racing team"></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-col">
-        <div class="foot-brand">
-          <img src="images/1782804209459_image.png" alt="Hitchin Running Club logo">
-          <span>HITCHIN RUNNING CLUB</span>
-        </div>
-        <p style="font-size:0.9rem; color:#9a9ca1; max-width:280px;">A friendly, all-pace running club in Hitchin, Hertfordshire. Proudly linked with Burnt Hare.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Club</h4>
-        <ul>
-          <li><a href="#about">About us</a></li>
-          <li><a href="#sessions">Sessions</a></li>
-          <li><a href="#couch-to-5k">Couch to 5K</a></li>
-          <li><a href="#races">Events</a></li>
-          <li><a href="#burnthare">Burnt Hare races</a></li>
-          <li><a href="#join">Membership</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>Connect</h4>
-        <ul id="footConnect"></ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <p>&copy; <span id="footYear"></span> Hitchin Running Club. All rights reserved.</p>
-      <p>Affiliated to England Athletics</p>
-    </div>
-  </div>
-</footer>
-
-<div class="config-error" id="configError">
-  Couldn't load <code>club-config.json</code>. If you're opening this file directly from disk, browsers block local file loads &mdash; serve the folder instead, e.g. run <code>python3 -m http.server</code> in this directory and open <code>http://localhost:8000</code>.
-</div>
+<footer><div class="wrap"><img src="images/logo-round.png" alt=""><p><strong>Hitchin Running Club</strong>Est. 2008. Affiliated to England Athletics.</p>
+<a data-fb href="https://www.facebook.com/hitchinrunningclub">Facebook</a><a href="https://www.strava.com/clubs/Hitchinrunningclub">Strava</a><a href="https://www.burnthare.com">Burnt Hare</a></div></footer>
 
 <script>
-  // ---- Nav scroll + mobile menu ----
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
-    else{ nav.classList.remove('scrolled'); }
-  });
-  const burgerBtn = document.getElementById('burgerBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mobileCloseBtn = document.getElementById('mobileCloseBtn');
-  burgerBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
-  mobileCloseBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
-
-  document.getElementById('footYear').textContent = new Date().getFullYear();
-
-  // ---- Load club configuration ----
-  fetch('club-config.json')
-    .then(res => {
-      if(!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    })
-    .then(cfg => {
-      try {
-        renderConfig(cfg);
-      } catch(renderErr) {
-        // Config loaded but had a structure problem — log clearly and use fallback
-        console.warn('club-config.json loaded but had a missing field, using fallback:', renderErr);
-        renderConfig(FALLBACK_CONFIG);
+// Copy of club-config.json, used only if that file can't be loaded.
+const FALLBACK_CONFIG = {
+  "club": {
+    "name": "Hitchin Running Club",
+    "shortName": "Hitchin Hares",
+    "tagline": "A friendly, all-pace running club based in Hitchin. Three sessions a week, every distance from first 5K to marathon PB, and a club that turns up for each other — rain, shine, or thick winter fog.",
+    "established": "Proudly Hitchin-grown"
+  },
+  "heroFilms": {
+    "_howTo": "To add or swap a video: put a short MP4 (ideally under 8 MB, no sound needed) in the videos folder, then set 'file' to its name. 'poster' is the still picture shown while it loads, or on its own if 'file' is left empty. Add as many films as you like; they play one after another.",
+    "films": [
+      {
+        "title": "Race day",
+        "file": "videos/race-day.mp4",
+        "poster": "videos/race-day.jpg"
+      },
+      {
+        "title": "Club socials",
+        "file": "videos/club-socials.mp4",
+        "poster": "videos/club-socials.jpg"
       }
-    })
-    .catch(err => {
-      // Fetch/network failure
-      console.error('club-config.json could not be fetched:', err);
-      if(window.location.protocol === 'file:'){
-        const el = document.getElementById('configError');
-        el.innerHTML = '<strong>Local preview:</strong> browsers block file:// fetches. Run <code>python3 -m http.server</code> in this folder and open <code>http://localhost:8000</code> instead.';
-        el.style.display = 'block';
-      }
-      renderConfig(FALLBACK_CONFIG);
-    });
-
-  // Fallback config — mirrors club-config.json, used if fetch fails
-  const FALLBACK_CONFIG = {
-    "club": {
-      "name": "Hitchin Running Club",
-      "shortName": "Hitchin Hares",
-      "tagline": "A friendly, all-pace running club based in Hitchin. Three sessions a week, every distance from first 5K to marathon PB, and a club that turns up for each other — rain, shine, or thick winter fog.",
-      "established": "Proudly Hitchin-grown"
-    },
-    "stats": [
-      {
-        "number": "50+",
-        "label": "Active members"
-      },
-      {
-        "number": "3",
-        "label": "Sessions every week"
-      },
-      {
-        "number": "10K",
-        "label": "Typical club run distance"
-      },
-      {
-        "number": "Est 2008",
-        "label": "Proudly Hitchin-grown"
-      }
-    ],
-    "sessions": [
-      {
-        "day": "Monday",
-        "title": "Intervals",
-        "time": "7:00PM",
-        "description": "Speedwork at the track or around town.",
-        "meet": "New location weekly (check Facebook/Spond for confirmation)"
-      },
-      {
-        "day": "Wednesday",
-        "title": "Beginners & Club Run",
-        "time": "6:30PM (beginners) / 7:00PM (club)",
-        "description": "In summer this heads out into local countryside, in winter it stays around town. We aim to cover around 10km as a club run.  Let us know via Facebook or Spond before turning up",
-        "meet": "St Mary's car park, Hitchin"
-      },
-      {
-        "day": "Sunday",
-        "title": "Club Run",
-        "time": "9:00AM",
-        "description": "Typically cross country with a 10km distance as the target.",
-        "meet": "St Mary's car park, Hitchin"
-      }
-    ],
-    "membership": {
-      "price": "£35",
-      "period": "/ year",
-      "description": "Membership includes various running events, mid-week leagues, and a number of non-running socials each year such as a summer BBQ and Christmas do.",
-      "note": "Sign up via Facebook to say hello, then come along to your first session at St Mary's car park.",
-      "joinSteps": [
-        {
-          "title": "Sign up via Facebook",
-          "description": "Our Facebook page is the best place to say hello and ask any questions before your first run."
-        },
-        {
-          "title": "Come along to your first session",
-          "description": "Join us at St Mary's car park, Wednesday or Sunday. No minimum pace, no pressure."
-        },
-        {
-          "title": "Join the club on Spond",
-          "description": "Once you're part of the club, Spond is how we publish running events and gather feedback."
-        }
-      ]
-    },
-    "videos": [
-      {
-        "title": "The Hitchin Monopoly Run",
-        "description": "Roll the dice, run the streets — highlights from our board-game-inspired club night.",
-        "embedUrl": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4270366359872047%2F&show_text=false&width=476&t=0"
-      },
-      {
-        "title": "Timed Relays",
-        "description": "Fast legs, faster changeovers.",
-        "embedUrl": "https://www.facebook.com/plugins/video.php?height=420&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1279543257158048%2F&show_text=false&width=560&t=0"
-      }
-    ],
-    "eventBoxes": [
-      {
-        "title": "Mid-Week League",
-        "icon": "🏁",
-        "color": "#C8102E",
-        "description": "Our summer mid-week league sees us line up against neighbouring clubs across Hertfordshire — all paces welcome, from front-runners to first-timers.",
-        "linkLabel": "See the fixtures",
-        "linkUrl": "https://www.mwrrl.org.uk/"
-      },
-      {
-        "title": "Chip Shop Challenge",
-        "icon": "🍟",
-        "color": "#C9A24B",
-        "badge": "Fan favourite",
-        "description": "A club favourite — run to the chip shop, eat your chips. Silly, sociable, and exactly the kind of thing the Hares do best.",
-        "linkLabel": "Ask about the next one",
-        "linkUrl": "https://www.facebook.com/hitchinrunningclub"
-      },
-      {
-        "title": "Monopoly Run",
-        "icon": "🎲",
-        "color": "#15161A",
-        "badge": "Annual event",
-        "description": "Roll the dice and run the streets — our take on the classic board game turns Hitchin into a giant board with checkpoints and challenges along the way.",
-        "linkLabel": "Find out more",
-        "linkUrl": "https://www.facebook.com/hitchinrunningclub"
-      },
-      {
-        "title": "Burnt Hare Events",
-        "icon": "🐇",
-        "color": "#8C0C20",
-        "description": "Our sister events site brings great races and trail runs to Hitchin and the surrounding Hertfordshire countryside throughout the year.",
-        "linkLabel": "Visit burnthare.com",
-        "linkUrl": "http://www.burnthare.com"
-      },
-      {
-        "title": "Strava Club",
-        "icon": "⚡",
-        "color": "#FC4C02",
-        "description": "Log your runs, kudos your clubmates, and see how the group is getting on. Every session and Sunday long run ends up here.",
-        "linkLabel": "View Strava Club",
-        "linkUrl": "https://www.strava.com/clubs/Hitchinrunningclub"
-      },
-      {
-        "title": "Spond",
-        "icon": "📅",
-        "color": "#6B6F76",
-        "description": "Spond is where all our events are organised and discussed — RSVP to socials, races and league fixtures, and get reminders before they happen.",
-        "linkLabel": "Open Spond",
-        "linkUrl": "https://www.spond.com/"
-      }
-    ],
-    "links": {
-      "strava": "https://www.strava.com/clubs/Hitchinrunningclub",
-      "facebook": "https://www.facebook.com/hitchinrunningclub",
-      "burntHare": "http://www.burnthare.com",
-      "spond": "https://www.spond.com/"
-    },
-    "events": {
-      "description": "We run a number of events under the banner of Hitchin Hares, including competing in the Herts Winter Cross Country League and the Summer Mid-Week League. We're also linked with Burnt Hare, who bring great running events to Hitchin and the surrounding Hertfordshire countryside.",
-      "learnMoreUrl": "https://www.hitchinrunningclub.co.uk/club-runs"
-    },
-    "couchTo5k": {
-      "eyebrow": "New to running?",
-      "title": "Couch to 5K",
-      "intro": "A friendly 6-week programme for all abilities, led by a club coach. Small steps, big goals — finishing with a 5K run in week 6.",
-      "highlights": [
-        {
-          "label": "6 weeks",
-          "text": "Wednesday evenings with a 5K at the end"
-        },
-        {
-          "label": "£25",
-          "text": "To register and take part"
-        },
-        {
-          "label": "Medal + fizz",
-          "text": "A medal and a glass of fizz at the finish"
-        },
-        {
-          "label": "Support",
-          "text": "Remote support and assignments between sessions"
-        }
+    ]
+  },
+  "offers": [
+    {
+      "title": "The running club",
+      "image": "images/club-priory-church.jpg",
+      "focus": "50% 70%",
+      "description": "Some of us take it more seriously than others. Meet people, get fit and have some fun, with no trials and no minimum pace.",
+      "facts": [
+        "Three sessions a week"
       ],
-      "note": "Start dates and timings are posted on our Facebook page.",
-      "buttonLabel": "View timings on Facebook",
-      "buttonUrl": "https://www.facebook.com/hitchinrunningclub",
-      "contact": "jakeamostri@gmail.com",
-      "image": "images/couch-to-5k.jpg",
-      "imageAlt": "Couch to 5K poster: a 6 week running programme for all abilities"
+      "linkLabel": "How to join",
+      "linkUrl": "#join",
+      "videoLabel": "Watch our timed relays",
+      "videoUrl": "#videos"
+    },
+    {
+      "title": "Couch to 5K",
+      "image": "images/hero-sunset-field.jpg",
+      "focus": "60% 70%",
+      "description": "A friendly six-week programme led by a club coach, finishing with a 5K run in week six. Includes remote support between sessions.",
+      "facts": [
+        "Wednesday evenings",
+        "£25",
+        "Medal and fizz at the finish"
+      ],
+      "linkLabel": "See start dates on Facebook",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub",
+      "email": "jakeamostri@gmail.com"
+    },
+    {
+      "title": "Chip Shop Challenge",
+      "image": "images/club-chip-shop.jpg",
+      "focus": "60% 40%",
+      "description": "Run to the chip shop, eat your chips. Silly, sociable and a club favourite.",
+      "facts": [
+        "Social run"
+      ],
+      "linkLabel": "Ask about the next one",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub"
+    },
+    {
+      "title": "Monopoly Run",
+      "image": "images/club-monopoly-board.jpg",
+      "focus": "50% 60%",
+      "description": "Roll the dice and run the streets. Hitchin becomes a giant board, with checkpoints and challenges along the way.",
+      "facts": [
+        "Annual event"
+      ],
+      "linkLabel": "Find out more",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub",
+      "videoLabel": "Watch the video",
+      "videoUrl": "#videos"
+    },
+    {
+      "title": "Mid-Week League",
+      "image": "images/club-rainbow-race.jpg",
+      "focus": "50% 40%",
+      "description": "Our summer league against neighbouring Hertfordshire clubs, for everyone from front-runners to first-timers.",
+      "facts": [
+        "Summer",
+        "All paces"
+      ],
+      "linkLabel": "See the fixtures",
+      "linkUrl": "https://www.mwrrl.org.uk/"
     }
-  };
-
-  function renderConfig(cfg){
-    // Hero
-    document.getElementById('heroTagline').textContent = cfg.club.tagline;
-    document.getElementById('heroFacebookBtn').href = cfg.links.facebook;
-
-    // Stats
-    const statsWrap = document.getElementById('statsWrap');
-    statsWrap.innerHTML = cfg.stats.map(s => `
-      <div class="stat">
-        <div class="num">${s.number}</div>
-        <div class="label">${s.label}</div>
-      </div>
-    `).join('');
-
-    // About / events
-    document.getElementById('eventsDescription').textContent = cfg.events.description;
-
-    // Sessions timetable
-    const timetable = document.getElementById('timetable');
-    timetable.innerHTML = cfg.sessions.map(s => `
-      <div class="session-card">
-        <div class="day">${s.day}</div>
-        <h3>${s.title}${s.day === 'Monday' ? '<span class="new-flag">New</span>' : ''}</h3>
-        <div class="time">${s.time}</div>
-        <p class="desc">${s.description}</p>
-        <p class="meet">Meet: ${s.meet}</p>
-      </div>
-    `).join('');
-
-    // Couch to 5K
-    const c = cfg.couchTo5k;
-    document.getElementById('couch-to-5k').style.display = c ? '' : 'none';
-    if(c){
-      document.getElementById('c25kImg').src = c.image;
-      document.getElementById('c25kImg').alt = c.imageAlt;
-      document.getElementById('c25kEyebrow').textContent = c.eyebrow;
-      document.getElementById('c25kTitle').textContent = c.title;
-      document.getElementById('c25kIntro').textContent = c.intro;
-      document.getElementById('c25kList').innerHTML = c.highlights.map(x => `<li><strong>${x.label}</strong><span>${x.text}</span></li>`).join('');
-      document.getElementById('c25kNote').textContent = c.note;
-      const b = document.getElementById('c25kBtn'); b.textContent = c.buttonLabel; b.href = c.buttonUrl;
-      const e = document.getElementById('c25kEmail'); e.textContent = c.contact; e.href = 'mailto:' + c.contact;
+  ],
+  "sessions": [
+    {
+      "day": "Monday",
+      "title": "Intervals, 7:00pm",
+      "description": "Speedwork at the track or around town.",
+      "meet": "Location changes weekly: check Facebook or Spond",
+      "image": "images/club-track-night.jpg",
+      "focus": "50% 45%"
+    },
+    {
+      "day": "Wednesday",
+      "title": "Beginners 6:30pm, club run 7:00pm",
+      "description": "Around 10km: out in the countryside in summer, around town in winter. Let us know on Facebook or Spond before turning up.",
+      "meet": "Meet at St Mary's car park",
+      "image": "images/club-night-hilltop.jpg",
+      "focus": "50% 60%"
+    },
+    {
+      "day": "Sunday",
+      "title": "Club run, 9:00am",
+      "description": "Usually cross country, aiming for about 10km.",
+      "meet": "Meet at St Mary's car park",
+      "image": "images/unnamed-4.jpg",
+      "focus": "40% 50%"
     }
-
-    // Club events grid (configurable boxes)
-    const eventBoxesGrid = document.getElementById('eventBoxesGrid');
-    eventBoxesGrid.innerHTML = cfg.eventBoxes.map(e => `
-      <div class="event-card">
-        ${e.badge ? `<span class="sticker">${e.badge}</span>` : ''}
-        <div class="event-icon" style="background:${e.color || 'var(--red)'};">${e.icon || ''}</div>
-        <h3>${e.title}</h3>
-        <p>${e.description}</p>
-        <a class="event-link" href="${e.linkUrl}" target="_blank">${e.linkLabel} &rarr;</a>
-      </div>
-    `).join('');
-
-    // Player shape comes from the width/height in the Facebook embed URL
-    const videoShape = url => {
-      const q = new URL(url).searchParams;
-      return `${+q.get('width') || 1} / ${+q.get('height') || 1}`;
-    };
-    // Club videos (configurable, with placeholder for anything not yet added)
-    const videosGrid = document.getElementById('videosGrid');
-    if (videosGrid && cfg.videos) {
-      videosGrid.innerHTML = cfg.videos.map(v => `
-        <div class="video-card">
-          ${v.embedUrl
-            ? `<iframe src="${v.embedUrl}" title="${v.title}" style="aspect-ratio:${videoShape(v.embedUrl)}" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`
-            : `<div class="video-placeholder"><span class="icon">🎬</span><span>Video coming soon</span></div>`}
-          <h3>${v.title}</h3>
-          <p>${v.description}</p>
-        </div>
-      `).join('');
+  ],
+  "eventBoxes": [
+    {
+      "title": "Mid-Week League",
+      "icon": "🏁",
+      "color": "#C8102E",
+      "description": "Our summer mid-week league sees us line up against neighbouring clubs across Hertfordshire — all paces welcome, from front-runners to first-timers.",
+      "linkLabel": "See the fixtures",
+      "linkUrl": "https://www.mwrrl.org.uk/"
+    },
+    {
+      "title": "Chip Shop Challenge",
+      "icon": "🍟",
+      "color": "#C9A24B",
+      "badge": "Fan favourite",
+      "description": "A club favourite — run to the chip shop, eat your chips. Silly, sociable, and exactly the kind of thing the Hares do best.",
+      "linkLabel": "Ask about the next one",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub"
+    },
+    {
+      "title": "Monopoly Run",
+      "icon": "🎲",
+      "color": "#15161A",
+      "badge": "Annual event",
+      "description": "Roll the dice and run the streets — our take on the classic board game turns Hitchin into a giant board with checkpoints and challenges along the way.",
+      "linkLabel": "Find out more",
+      "linkUrl": "https://www.facebook.com/hitchinrunningclub"
+    },
+    {
+      "title": "Burnt Hare Events",
+      "icon": "🐇",
+      "color": "#8C0C20",
+      "description": "Our sister events site brings great races and trail runs to Hitchin and the surrounding Hertfordshire countryside throughout the year.",
+      "linkLabel": "Visit burnthare.com",
+      "linkUrl": "http://www.burnthare.com"
+    },
+    {
+      "title": "Strava Club",
+      "icon": "⚡",
+      "color": "#FC4C02",
+      "description": "Log your runs, kudos your clubmates, and see how the group is getting on. Every session and Sunday long run ends up here.",
+      "linkLabel": "View Strava Club",
+      "linkUrl": "https://www.strava.com/clubs/Hitchinrunningclub"
+    },
+    {
+      "title": "Spond",
+      "icon": "📅",
+      "color": "#6B6F76",
+      "description": "Spond is where all our events are organised and discussed — RSVP to socials, races and league fixtures, and get reminders before they happen.",
+      "linkLabel": "Open Spond",
+      "linkUrl": "https://www.spond.com/"
     }
-
-    // Join steps
-    const joinSteps = document.getElementById('joinSteps');
-    joinSteps.innerHTML = cfg.membership.joinSteps.map((step, i) => `
-      <li>
-        <span class="n">${i + 1}</span>
-        <div>
-          <div class="t">${step.title}</div>
-          <div class="d">${step.description}</div>
-        </div>
-      </li>
-    `).join('');
-
-    // Membership card
-    document.getElementById('membershipDescription').textContent = cfg.membership.description;
-    document.getElementById('membershipPrice').innerHTML = `${cfg.membership.price} <span>${cfg.membership.period}</span>`;
-    document.getElementById('joinFacebookBtn').href = cfg.links.facebook;
-    document.getElementById('membershipNote').textContent = cfg.membership.note;
-
-    // Footer connect links
-    document.getElementById('footConnect').innerHTML = `
-      <li><a href="${cfg.links.strava}" target="_blank">Strava Club</a></li>
-      <li><a href="${cfg.links.facebook}" target="_blank">Facebook</a></li>
-      <li><a href="${cfg.links.burntHare}" target="_blank">Burnt Hare</a></li>
-    `;
+  ],
+  "videos": [
+    {
+      "title": "The Hitchin Monopoly Run",
+      "description": "Roll the dice, run the streets — highlights from our board-game-inspired club night.",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F4270366359872047%2F&show_text=false&width=476&t=0"
+    },
+    {
+      "title": "Timed Relays",
+      "description": "Fast legs, faster changeovers.",
+      "embedUrl": "https://www.facebook.com/plugins/video.php?height=420&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1279543257158048%2F&show_text=false&width=560&t=0"
+    }
+  ],
+  "join": {
+    "description": "New runners are welcome at any session. Sign up via Facebook first, then come along to meet the group.",
+    "steps": [
+      {
+        "title": "Sign up via Facebook",
+        "description": "Our Facebook page is the best place to say hello and ask any questions before your first run."
+      },
+      {
+        "title": "Come along to your first session",
+        "description": "Join us at St Mary's car park, Wednesday or Sunday. No minimum pace, no pressure."
+      },
+      {
+        "title": "Join the club on Spond",
+        "description": "Once you're part of the club, Spond is how we publish running events and gather feedback."
+      }
+    ],
+    "image": "images/club-pub-social.jpg"
+  },
+  "links": {
+    "strava": "https://www.strava.com/clubs/Hitchinrunningclub",
+    "facebook": "https://www.facebook.com/hitchinrunningclub",
+    "burntHare": "http://www.burnthare.com",
+    "spond": "https://www.spond.com/"
   }
+};
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ext = url => url.startsWith('#') ? '' : ' target="_blank" rel="noopener"';
+
+// Menu
+addEventListener('scroll', () => $('nav').classList.toggle('scrolled', scrollY > 40), {passive:true});
+const menu = open => { $('nav').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); $('burger').textContent = open ? '✕' : '☰'; };
+$('burger').onclick = () => menu(!$('nav').classList.contains('open'));
+$('links').onclick = () => menu(false);
+
+// Hero films: play one after another; the still picture shows if a video is missing
+function heroFilms(films){
+  $('films').innerHTML = films.map(f => `<div class="film" style="background-image:url('${f.poster || ''}')">${f.file ? `<video src="${f.file}" poster="${f.poster || ''}" muted playsinline preload="metadata" aria-label="${f.title}"></video>` : ''}</div>`).join('');
+  $('filmTabs').innerHTML = films.length > 1 ? films.map(f => `<button>${f.title}</button>`).join('') : '';
+  const els = [...$('films').children], tabs = [...$('filmTabs').children];
+  let timer;
+  const show = i => {
+    clearTimeout(timer);
+    els.forEach((el, j) => { el.classList.toggle('on', j === i); const v = el.querySelector('video'); if (v && j !== i) v.pause(); });
+    tabs.forEach((t, j) => t.setAttribute('aria-pressed', j === i));
+    if (calm) return;
+    const next = () => show((i + 1) % els.length), still = () => { if (els.length > 1) timer = setTimeout(next, 7000); };
+    const v = els[i].querySelector('video');
+    if (!v) return still();
+    v.onended = next;
+    v.onerror = () => { v.remove(); if (els[i].classList.contains('on')) still(); };
+    if (v.error) return v.onerror();
+    v.currentTime = 0; v.muted = true; v.play().catch(() => {});
+  };
+  tabs.forEach((t, i) => t.onclick = () => show(i));
+  if (els.length) show(0);
+}
+
+// Offers carousel
+function carousel(){
+  const track = $('track'), slides = [...track.children], tabs = [...$('tabs').children];
+  let cur = 0, wait;
+  const mark = () => { tabs.forEach((t, i) => t.setAttribute('aria-current', i === cur)); $('prev').disabled = !cur; $('next').disabled = cur === slides.length - 1; };
+  const go = (i, how) => { cur = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({left: cur * track.clientWidth, behavior: how || (calm ? 'auto' : 'smooth')}); mark(); };
+  track.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => { cur = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 90); });
+  tabs.forEach((t, i) => t.onclick = () => go(i));
+  $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+  $('offers').addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d) { e.preventDefault(); go(cur + d); } });
+  addEventListener('resize', () => go(cur, 'auto'));
+  mark();
+}
+
+function render(cfg){
+  const pic = x => `<div class="pic"><img loading="lazy" src="${x.image}" alt="" style="object-position:${x.focus || '50% 50%'}"></div>`;
+  $('track').innerHTML = cfg.offers.map(o => `<article class="slide">${pic(o)}<div class="txt"><h3>${o.title}</h3><p>${o.description}</p>
+    <ul class="facts">${(o.facts || []).map(f => `<li>${f}</li>`).join('')}</ul>
+    <div class="acts"><a class="btn" href="${o.linkUrl}"${ext(o.linkUrl)}>${o.linkLabel}</a>${o.videoUrl ? `<a class="btn alt" href="${o.videoUrl}"${ext(o.videoUrl)}>${o.videoLabel || 'Watch the video'}</a>` : ''}</div>
+    ${o.email ? `<p>Questions? Email <a href="mailto:${o.email}">${o.email}</a></p>` : ''}</div></article>`).join('');
+  $('tabs').innerHTML = cfg.offers.map(o => `<button aria-label="${o.title}">${o.title}</button>`).join('');
+  $('days').innerHTML = cfg.sessions.map(s => `<article class="day">${pic(s)}<div class="txt"><h3>${s.day}</h3><div class="time">${s.title}</div><p>${s.description}</p><p class="meet">${s.meet}</p></div></article>`).join('');
+  $('boxes').innerHTML = cfg.eventBoxes.map(e => `<article class="event-card">${e.badge ? `<span class="sticker">${e.badge}</span>` : ''}<div class="event-icon" style="background:${e.color || 'var(--red)'}" aria-hidden="true">${e.icon || ''}</div><h3>${e.title}</h3><p>${e.description}</p><a class="event-link" href="${e.linkUrl}" target="_blank" rel="noopener">${e.linkLabel}</a></article>`).join('');
+  $('videos').hidden = !(cfg.videos || []).length;
+  $('videoGrid').innerHTML = (cfg.videos || []).map(v => {
+    let frame = '<div class="soon">Video coming soon</div>';
+    if (v.embedUrl) {
+      // Player shape comes from the width and height in the Facebook embed link
+      const q = new URL(v.embedUrl).searchParams;
+      frame = `<iframe src="${v.embedUrl}" title="${v.title}" style="aspect-ratio:${+q.get('width') || 1}/${+q.get('height') || 1}" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
+    }
+    return `<article class="video-card"><div class="frame">${frame}</div><div class="cap"><h3>${v.title}</h3><p>${v.description || ''}</p></div></article>`;
+  }).join('');
+  $('joinText').textContent = cfg.join.description;
+  $('steps').innerHTML = cfg.join.steps.map(s => `<li><strong>${s.title}</strong><span>${s.description}</span></li>`).join('');
+  $('joinPic').innerHTML = `<img loading="lazy" src="${cfg.join.image}" alt="Club members at the pub after a run">`;
+  document.querySelectorAll('[data-fb]').forEach(a => a.href = cfg.links.facebook);
+  heroFilms(cfg.heroFilms.films);
+  carousel();
+}
+
+fetch('club-config.json')
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(cfg => { try { render(cfg); } catch (e) { console.warn('club-config.json has a problem, using the built-in copy:', e); render(FALLBACK_CONFIG); } })
+  .catch(e => { console.error('club-config.json could not be loaded:', e); render(FALLBACK_CONFIG); });
 </script>
 </body>
 </html>
