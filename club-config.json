@@ -66,9 +66,7 @@
       "image": "images/club-monopoly-board.jpg",
       "focus": "50% 60%",
       "description": "Roll the dice and run the streets. Hitchin becomes a giant board, with checkpoints and challenges along the way.",
-      "facts": [
-        "Annual event"
-      ],
+      "facts": [],
       "linkLabel": "Find out more",
       "linkUrl": "https://www.facebook.com/hitchinrunningclub",
       "videoLabel": "Watch the video",
@@ -126,7 +124,6 @@
       "title": "Chip Shop Challenge",
       "icon": "🍟",
       "color": "#C9A24B",
-      "badge": "Fan favourite",
       "description": "A club favourite — run to the chip shop, eat your chips. Silly, sociable, and exactly the kind of thing the Hares do best.",
       "linkLabel": "Ask about the next one",
       "linkUrl": "https://www.facebook.com/hitchinrunningclub"
@@ -135,7 +132,6 @@
       "title": "Monopoly Run",
       "icon": "🎲",
       "color": "#15161A",
-      "badge": "Annual event",
       "description": "Roll the dice and run the streets — our take on the classic board game turns Hitchin into a giant board with checkpoints and challenges along the way.",
       "linkLabel": "Find out more",
       "linkUrl": "https://www.facebook.com/hitchinrunningclub"

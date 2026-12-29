@@ -385,9 +385,7 @@ const FALLBACK_CONFIG = {
       "image": "images/club-monopoly-board.jpg",
       "focus": "50% 60%",
       "description": "Roll the dice and run the streets. Hitchin becomes a giant board, with checkpoints and challenges along the way.",
-      "facts": [
-        "Annual event"
-      ],
+      "facts": [],
       "linkLabel": "Find out more",
       "linkUrl": "https://www.facebook.com/hitchinrunningclub",
       "videoLabel": "Watch the video",
@@ -445,7 +443,6 @@ const FALLBACK_CONFIG = {
       "title": "Chip Shop Challenge",
       "icon": "🍟",
       "color": "#C9A24B",
-      "badge": "Fan favourite",
       "description": "A club favourite — run to the chip shop, eat your chips. Silly, sociable, and exactly the kind of thing the Hares do best.",
       "linkLabel": "Ask about the next one",
       "linkUrl": "https://www.facebook.com/hitchinrunningclub"
@@ -454,7 +451,6 @@ const FALLBACK_CONFIG = {
       "title": "Monopoly Run",
       "icon": "🎲",
       "color": "#15161A",
-      "badge": "Annual event",
       "description": "Roll the dice and run the streets — our take on the classic board game turns Hitchin into a giant board with checkpoints and challenges along the way.",
       "linkLabel": "Find out more",
       "linkUrl": "https://www.facebook.com/hitchinrunningclub"
@@ -572,7 +568,7 @@ function carousel(){
 function render(cfg){
   const pic = x => `<div class="pic"><img loading="lazy" src="${x.image}" alt="" style="object-position:${x.focus || '50% 50%'}"></div>`;
   $('track').innerHTML = cfg.offers.map(o => `<article class="slide${o.poster ? ' has-poster' : ''}">${pic(o)}${o.poster ? `<a class="poster" href="${o.poster}" target="_blank" rel="noopener" aria-label="Open the ${o.title} poster full size"><img loading="lazy" src="${o.poster}" alt="${o.posterAlt || o.title + ' poster'}"></a>` : ''}<div class="txt"><h3>${o.title}</h3><p>${o.description}</p>
-    <ul class="facts">${(o.facts || []).map(f => `<li>${f}</li>`).join('')}</ul>
+    ${(o.facts || []).length ? `<ul class="facts">${o.facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
     <div class="acts"><a class="btn" href="${o.linkUrl}"${ext(o.linkUrl)}>${o.linkLabel}</a>${o.videoUrl ? `<a class="btn alt" href="${o.videoUrl}"${ext(o.videoUrl)}>${o.videoLabel || 'Watch the video'}</a>` : ''}</div>
     ${o.email ? `<p>Questions? Email <a href="mailto:${o.email}">${o.email}</a></p>` : ''}</div></article>`).join('');
   $('tabs').innerHTML = cfg.offers.map(o => `<button aria-label="${o.title}">${o.title}</button>`).join('');
